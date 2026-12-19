@@ -1,378 +1,1677 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robie Street — Motion Picture IP Scouting</title>
+  <meta name="description" content="The new generation of motion picture IP scouting. Weekly vetted, rights-checked underground fiction, journalism, and podcasts tailored to your development mandate." />
+
+  <!-- Typography: Cormorant Garamond, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --green: #286644;
+      --green-dark: #1C4A31;
+      --green-deep: #133322;
+      --green-soft: #E8F0EB;
+      --beige: #F5F1E8;
+      --beige-surface: #FAF8F3;
+      --beige-deep: #EBE4D6;
+      --border: #DDD5C5;
+      --border-strong: #C9BFA9;
+      --ink: #1A241E;
+      --ink-muted: #4E5B53;
+      --ink-subtle: #737F77;
+      --amber: #9A5B13;
+      --amber-soft: #F7EBDD;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --max-w: 1120px;
+      --radius: 6px;
+      --radius-lg: 10px;
+      --shadow-sm: 0 2px 10px rgba(26, 36, 30, 0.04);
+      --shadow-md: 0 14px 36px rgba(26, 36, 30, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--beige);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--beige);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography Helpers */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: var(--green);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-dark);
+      border-color: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background-color: var(--beige-surface);
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(245, 241, 232, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      background-color: var(--green);
+      color: var(--beige);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--green-dark);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      font-size: 0.84rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 24px 26px;
+      background-color: var(--beige-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 6px 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 86px 0 68px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      line-height: 1.04;
+      margin-top: 18px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-panel {
+      background-color: var(--beige-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-subtle);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--green);
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .stat-item {
+      padding-top: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--green);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Shell */
+    section {
+      padding: 84px 0;
+    }
+
+    .section-alt {
+      background-color: var(--beige-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.12;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Interactive 3-Tab Radar Preview */
+    .workbook-shell {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .workbook-topbar {
+      background-color: var(--green-deep);
+      color: var(--beige);
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .workbook-file {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .window-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: rgba(245, 241, 232, 0.35);
+    }
+
+    .workbook-meta {
+      color: rgba(245, 241, 232, 0.78);
+      font-size: 0.7rem;
+    }
+
+    .workbook-tabs {
+      display: flex;
+      background-color: var(--beige-deep);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 13px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: #FFFFFF;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background-color: var(--green);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 26px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .sheet-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--beige-deep);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-subtle);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .radar-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 720px;
+    }
+
+    .radar-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+      background-color: var(--beige-surface);
+      padding: 11px 12px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .radar-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--beige-deep);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    .radar-table tr:hover td {
+      background-color: #FCFBF8;
+    }
+
+    .title-cell strong {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .title-cell span {
+      font-size: 0.76rem;
+      color: var(--ink-subtle);
+    }
+
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-priority {
+      background-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .badge-pursue {
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid rgba(40, 102, 68, 0.25);
+    }
+
+    .badge-consider {
+      background-color: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(154, 91, 19, 0.25);
+    }
+
+    /* Tab 2 Dossier Layout */
+    .dossier-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .dossier-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      line-height: 1.1;
+    }
+
+    .dossier-source {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-subtle);
+      margin-top: 4px;
+    }
+
+    .dossier-logline {
+      background-color: var(--beige-surface);
+      border-left: 3px solid var(--green);
+      padding: 15px 18px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      margin-bottom: 22px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .dossier-box {
+      border: 1px solid var(--beige-deep);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      background-color: #FFFFFF;
+    }
+
+    .dossier-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .dossier-box p {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Tab 3 Watchlist & Signals */
+    .signal-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .watch-card {
+      border: 1px solid var(--beige-deep);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      margin-bottom: 12px;
+      background-color: var(--beige-surface);
+    }
+
+    .watch-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .watch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .watch-top strong {
+      font-size: 0.92rem;
+    }
+
+    .watch-card p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .signal-panel {
+      background-color: var(--green-soft);
+      border: 1px solid rgba(40, 102, 68, 0.22);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .signal-panel h4 {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .signal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .signal-list li {
+      font-size: 0.85rem;
+      color: var(--ink);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .signal-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Capabilities Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--beige-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+      line-height: 1.18;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Workflow Steps */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .step {
+      background-color: var(--beige);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--green);
+      background-color: var(--green-soft);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 1.38rem;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Scope Section */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .scope-box {
+      background-color: var(--beige-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+    }
+
+    .scope-box.highlight {
+      border-top: 3px solid var(--green);
+    }
+
+    .scope-box h3 {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-list li {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .check-list.exclude li::before {
+      content: "—";
+      color: var(--ink-subtle);
+    }
+
+    .engagement-bar {
+      background-color: var(--green-deep);
+      color: var(--beige);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .engagement-bar h3 {
+      color: var(--beige);
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .engagement-bar p {
+      color: rgba(245, 241, 232, 0.82);
+      font-size: 0.9rem;
+      max-width: 640px;
+    }
+
+    .engagement-bar .btn-light {
+      background-color: var(--beige);
+      color: var(--green-deep);
+      border-color: var(--beige);
+    }
+
+    .engagement-bar .btn-light:hover {
+      background-color: #FFFFFF;
+    }
+
+    /* Contact / Sample Request Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-notes {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .note-row {
+      border-left: 2px solid var(--green);
+      padding-left: 14px;
+    }
+
+    .note-row strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .note-row span {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .form-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--ink);
+      background-color: var(--beige-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--green);
+      background-color: #FFFFFF;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 98px;
+    }
+
+    .hidden-honeypot {
+      display: none;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background-color: var(--green-soft);
+      border: 1px solid rgba(40, 102, 68, 0.3);
+      color: var(--green-dark);
+      font-size: 0.88rem;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      background-color: var(--beige);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: var(--ink-subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: var(--green);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid,
+      .signal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links,
+      .header-cta {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .cards-grid,
+      .scope-grid,
+      .dossier-grid,
+      .workflow-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 58px 0 48px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .tab-panel {
+        padding: 18px;
+      }
+
+      .form-card {
+        padding: 24px;
+      }
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Robie Street — Motion Picture IP Scouting&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="description" content="The new generation of motion picture IP scouting. Weekly vetted, rights-checked underground fiction, journalism, and podcasts tailored to your development mandate." /&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Typography: Cormorant Garamond, Inter, JetBrains Mono --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--green: #286644;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--green-dark: #1C4A31;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--green-deep: #133322;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--green-soft: #E8F0EB;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--beige: #F5F1E8;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--beige-surface: #FAF8F3;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--beige-deep: #EBE4D6;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--border: #DDD5C5;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--border-strong: #C9BFA9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--ink: #1A241E;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--ink-muted: #4E5B53;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--ink-subtle: #737F77;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--amber: #9A5B13;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--amber-soft: #F7EBDD;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>--font-serif: 'Cormorant Garamond', Georgia, serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>--max-w: 1120px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--radius: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--radius-lg: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--shadow-sm: 0 2px 10px rgba(26, 36, 30, 0.04);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--shadow-md: 0 14px 36px rgba(26, 36, 30, 0.08);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>*, *::before, *::after {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>html {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>scroll-behavior: smooth;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--beige);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-sans);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.6;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>-webkit-font-smoothing: antialiased;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--beige);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: inherit;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: var(--max-w);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0 24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Typography Helpers */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.eyebrow {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-mono);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.72rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.14em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.eyebrow::before {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>content: "";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 1px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1, h2, h3 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-serif);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: -0.01em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Buttons */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 13px 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-sans);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid transparent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-primary {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #FFFFFF;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-primary:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--green-dark);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--green-dark);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: transparent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--border-strong);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--beige-surface);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Sticky Header */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.site-header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 100;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(245, 241, 232, 0.92);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(10px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>-webkit-backdrop-filter: blur(10px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.header-inner {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 74px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.brand {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.brand-mark {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 38px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 38px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--beige);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>place-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-serif);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.25rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.04em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--green-dark);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.brand-text {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.1;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.brand-name {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-serif);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.35rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.01em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.brand-sub {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-mono);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.62rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.14em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.nav-links {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 30px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>list-style: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.nav-links a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: color 0.18s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.nav-links a:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.nav-cta {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 9px 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.84rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.mobile-toggle {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-strong);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.mobile-drawer {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px 24px 26px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--beige-surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.mobile-drawer.open {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.mobile-drawer a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Hero Section */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 86px 0 68px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1.15fr 0.85fr;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 48px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: end;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: clamp(2.6rem, 5vw, 4.1rem);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.04;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 22px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero h1 em {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-style: italic;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-lead {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.06rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 580px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 32px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-panel {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--beige-surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius-lg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 26px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: var(--shadow-sm);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero-panel-header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-mono);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.1em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.status-dot {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.status-dot::before {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>content: "";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 7px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 7px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stat-list {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stat-item {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-top: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stat-value {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: var(--font-serif);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--green);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stat-label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Robie Street Home">
+        <span class="brand-mark" aria-hidden="true">RS</span>
+        <span class="brand-text">
+          <span class="brand-name">Robie Street</span>
+          <span class="brand-sub">Motion Picture IP Scouting</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#preview">Sample Brief</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#scope">Scope</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary nav-cta header-cta">Request Sample Brief</a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#preview">Sample Brief</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#scope">Scope</a>
+      <a href="#contact" class="btn btn-primary" style="margin-top: 6px;">Request Sample Brief</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <span class="eyebrow">IP Radar v1 &middot; Underground Discovery</span>
+          <h1>The New Generation of <em>Motion Picture</em> IP Scouting.</h1>
+          <p class="hero-lead">
+            Robie Street pairs continuous underground market monitoring with human story curation—delivering rights-verified fiction, investigative journalism, and narrative podcasts to production companies before agency auctions begin.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Request a Tailored Sample Brief</a>
+            <a href="#preview" class="btn btn-secondary">Inspect Weekly Deliverable</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal visible" aria-label="Service Overview Metrics">
+          <div class="hero-panel-header">
+            <span>Weekly Desk Snapshot</span>
+            <span class="status-dot">Radar Active</span>
+          </div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <div class="stat-value">400+</div>
+              <div class="stat-label">Underground releases scanned weekly per lane</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">2–4</div>
+              <div class="stat-label">Vetted, rights-checked finalists in Friday's brief</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Lane exclusivity—never double-pitched to rivals</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">Days 14–45</div>
+              <div class="stat-label">Target discovery window ahead of agency grids</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Tab Deliverable Preview -->
+    <section id="preview" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Deliverable Preview</span>
+          <h2>Built for Friday Weekend Reads.</h2>
+          <p>
+            No raw link dumps or bloated book reports. Every retained client receives a concise, two-page weekly intelligence brief plus ad-hoc alerts when fast-moving rights require immediate action.
+          </p>
+        </div>
+
+        <div class="workbook-shell reveal">
+          <div class="workbook-topbar">
+            <div class="workbook-file">
+              <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>ROBIE_STREET_WEEKLY_BRIEF_SAMPLE.PDF</span>
+            </div>
+            <span class="workbook-meta">MANDATE: CONTAINED THRILLERS &amp; TRUE-STORY DRAMA ($5M–$15M)</span>
+          </div>
+
+          <div class="workbook-tabs" role="tablist" aria-label="Weekly Brief Sections">
+            <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-grid" id="tab-grid">
+              01 &middot; Weekly Radar Grid
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-dossier" id="tab-dossier">
+              02 &middot; Lead Dossier &amp; Rights
+            </button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-signals" id="tab-signals">
+              03 &middot; Watchlist &amp; Market Signals
+            </button>
+          </div>
+
+          <!-- Tab 1: Weekly Radar Grid -->
+          <div class="tab-panel active" role="tabpanel" id="panel-grid" aria-labelledby="tab-grid">
+            <div class="sheet-caption">
+              <span>SCAN VOLUME: 430 ITEMS &rarr; PASSED FILTER: 16 &rarr; VETTED FINALISTS: 3</span>
+              <span>DELIVERED: FRIDAY 08:30 AM EST</span>
+            </div>
+            <div class="table-wrap">
+              <table class="radar-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Property &amp; Source</th>
+                    <th>Genre</th>
+                    <th>Est. Budget</th>
+                    <th>Velocity Signal</th>
+                    <th>Rights Status</th>
+                    <th>Call</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono-cell">01</td>
+                    <td class="title-cell">
+                      <strong>The Copper Ghost of Butte</strong>
+                      <span>3-Part Investigation &middot; Independent Substack</span>
+                    </td>
+                    <td>Crime Thriller / Drama</td>
+                    <td class="mono-cell">$10M–$14M</td>
+                    <td>2.1K &rarr; 19.5K subs in 9 days; zero trade press</td>
+                    <td>Un-agented (Verified Free)</td>
+                    <td><span class="badge badge-priority">Pursue Now</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono-cell">02</td>
+                    <td class="title-cell">
+                      <strong>Room 414 at the Belvedere</strong>
+                      <span>Self-Published Novel &middot; Kindle Direct</span>
+                    </td>
+                    <td>Contained Thriller</td>
+                    <td class="mono-cell">$5M–$8M</td>
+                    <td>1,840 reviews in 7 wks (4.6&#9733;); 2x weekly spike</td>
+                    <td>Author Direct (Clean Fiction)</td>
+                    <td><span class="badge badge-pursue">Pursue</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono-cell">03</td>
+                    <td class="title-cell">
+                      <strong>The Last Ferryman</strong>
+                      <span>4-Episode Doc Podcast &middot; Indie Audio</span>
+                    </td>
+                    <td>Prestige Drama</td>
+                    <td class="mono-cell">$8M–$12M</td>
+                    <td>Top-50 indie doc; &gt;80% Episode 4 completion</td>
+                    <td>Creator Owned (Free)</td>
+                    <td><span class="badge badge-consider">Consider</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2: Lead Dossier & Rights -->
+          <div class="tab-panel" role="tabpanel" id="panel-dossier" aria-labelledby="tab-dossier">
+            <div class="dossier-header">
+              <div>
+                <h3 class="dossier-title">01. The Copper Ghost of Butte</h3>
+                <div class="dossier-source">SOURCE: INDEPENDENT SUBSTACK INVESTIGATIVE SERIES (14,000 WORDS) &middot; PUBLISHED 6 DAYS AGO</div>
+              </div>
+              <span class="badge badge-priority">Priority / Move Fast</span>
+            </div>
+
+            <div class="dossier-logline">
+              <strong>Logline:</strong> When a retired Montana mine inspector uncovers forged environmental reports tied to a toxic superfund pit, he teams up with a disgraced county prosecutor to expose a $400M corporate cover-up before the town's water table collapses.
+            </div>
+
+            <div class="dossier-grid">
+              <div class="dossier-box">
+                <h4>Why It's a Movie</h4>
+                <p>David-vs.-Goliath legal thriller with a ticking physical clock. Tightly structured around two 40s–50s prestige lead roles and a single six-week investigation—plays as a sharp 115-minute feature rather than sprawling into limited television.</p>
+              </div>
+              <div class="dossier-box">
+                <h4>Adaptation Surgery</h4>
+                <p>Act I and Act II sit clean on the page. Real-life resolution drags into a regulatory settlement, so a screenwriter will need to compress the final administrative hearing into a single high-stakes courtroom climax.</p>
+              </div>
+              <div class="dossier-box">
+                <h4>Rights &amp; E&amp;O Friction Flag</h4>
+                <p>Direct email check confirmed author holds 100% dramatic rights with no film agent. Two living executives are named—securing a life-rights waiver from the cooperating inspector locks exclusive access and insulates against rival projects.</p>
+              </div>
+              <div class="dossier-box">
+                <h4>Commercial Fit &amp; Comps</h4>
+                <p><em>Dark Waters</em> meets <em>Erin Brockovich</em> at a disciplined $10M–$14M tax-incentive shoot (Montana or Alberta). Strong specialty theatrical + SVOD Pay-1 profile with clear castability.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Watchlist & Signals -->
+          <div class="tab-panel" role="tabpanel" id="panel-signals" aria-labelledby="tab-signals">
+            <div class="signal-grid">
+              <div>
+                <div class="sheet-caption" style="margin-bottom: 14px;">
+                  <span>RADAR WATCHLIST (TRACKING &mdash; DO NOT BID YET)</span>
+                </div>
+                <div class="watch-card">
+                  <div class="watch-top">
+                    <strong>Ashfall Protocol</strong>
+                    <span class="badge badge-consider">60% Complete</span>
+                  </div>
+                  <p><strong>Royal Road &middot; Sci-Fi Thriller:</strong> Surging to 42K organic followers in 30 days with a tight single-bunker premise. Monitoring for serialization completion and third-act payoff before recommending author outreach.</p>
+                </div>
+                <div class="watch-card">
+                  <div class="watch-top">
+                    <strong>The Des Moines Seed Heist</strong>
+                    <span class="badge badge-consider">Filings Sealed</span>
+                  </div>
+                  <p><strong>Regional Ag Trade Press &middot; Corporate Crime:</strong> Early reporting on a federal indictment over stolen agricultural patents. High satirical thriller potential; tracking court docket for unsealed depositions.</p>
+                </div>
+              </div>
+
+              <div class="signal-panel">
+                <h4>Weekly Underground Market Signals</h4>
+                <ul class="signal-list">
+                  <li><strong>Self-Pub Thriller Window:</strong> Agency media-rights desks are increasingly scanning Kindle top-200 thrillers by Day 60. Our active capture window sits strictly in <strong>Days 14–45</strong>.</li>
+                  <li><strong>Regional Substacks:</strong> Unrepresented investigative journalists remain the highest-value, lowest-cost source for prestige true-story drama with built-in thriller tension.</li>
+                  <li><strong>Client Action:</strong> Reply with Lead 1, 2, or 3 for full reading packets and verified direct contact sheets by Monday 10:00 AM.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Data-Driven Discovery, Human Story Judgment.</h2>
+          <p>
+            Automation eliminates the 40-hour-a-week slush pile. Experienced creative curation decides what actually belongs on a development executive's desk.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card reveal">
+            <span class="card-tag">01 / Discovery Engine</span>
+            <h3>Underground Velocity Tracking</h3>
+            <p>
+              Daily monitoring across self-published fiction, independent Substacks, regional investigative journalism, and narrative podcasts—flagging organic audience heat weeks before traditional scouts or agency desks take notice.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">02 / Editorial Filter</span>
+            <h3>Screenable Structure &amp; Budget Triage</h3>
+            <p>
+              Good writing does not automatically make a financeable movie. Every finalist is evaluated for three-act spine, castable lead roles, realistic budget ceilings, and specific adaptation surgery required before hiring a writer.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">03 / Legal Hygiene</span>
+            <h3>Pre-Pitch Rights &amp; E&amp;O Screening</h3>
+            <p>
+              Nothing wastes a development slate faster than falling for encumbered material. We check representation, publisher subsidiary holdings, and obvious life-rights exposure before a title ever makes your weekly brief.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">04 / Client Protection</span>
+            <h3>Strict Lane Exclusivity &amp; Hot Alerts</h3>
+            <p>
+              Every client operates in a protected mandate lane—competing buyers never receive the same lead. When a fast-breaking story spikes mid-week, you get an immediate Hot Alert rather than waiting for Friday.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow -->
+    <section id="workflow" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">How It Works</span>
+          <h2>A Quiet Extension of Your Development Desk.</h2>
+          <p>
+            Lightweight onboarding, zero software bloat, and a predictable weekly cadence aligned with how production companies actually acquire material.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="step reveal">
+            <span class="step-num">STEP 01</span>
+            <h3>Mandate Calibration</h3>
+            <p>We map your target genres, budget tiers, casting appetite, and off-limits territory—then lock your exclusive scouting lane.</p>
+          </div>
+
+          <div class="step reveal">
+            <span class="step-num">STEP 02</span>
+            <h3>Continuous Dragnet</h3>
+            <p>Our radar scans hundreds of newly published underground stories, books, and audio series daily, scoring hook strength and audience velocity.</p>
+          </div>
+
+          <div class="step reveal">
+            <span class="step-num">STEP 03</span>
+            <h3>Human Vetting</h3>
+            <p>We read the top 1% of finalists directly, discard weak endings or unshootable budgets, and verify underlying dramatic rights availability.</p>
+          </div>
+
+          <div class="step reveal">
+            <span class="step-num">STEP 04</span>
+            <h3>Friday Delivery</h3>
+            <p>You receive a crisp 2-page brief ahead of weekend reading, with full reading packets and outreach prep delivered on request—plus a monthly calibration call.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope & Engagement -->
+    <section id="scope">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Scope &amp; Discipline</span>
+          <h2>Where We Hunt—and What We Leave Behind.</h2>
+          <p>
+            Legacy scouting firms fight over the same expensive Big Five book galleys. Robie Street is built for producers and financiers looking for asymmetric upside in overlooked rights.
+          </p>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-box highlight reveal">
+            <h3>Primary Hunting Grounds</h3>
+            <ul class="check-list">
+              <li>High-velocity self-published thrillers, horror, sci-fi, and commercial fiction (Kindle Direct &amp; indie presses)</li>
+              <li>Un-agented investigative Substacks and regional long-form journalism with clear narrative spines</li>
+              <li>Completed indie narrative and documentary podcasts with proven listener retention</li>
+              <li>Overlooked regional non-fiction, reverted backlist titles, and freshly cleared public domain works</li>
+              <li>Feature-length screenable properties across $2M–$25M independent and specialty budget bands</li>
+            </ul>
+          </div>
+
+          <div class="scope-box reveal">
+            <h3>Deliberately Out of Scope</h3>
+            <ul class="check-list exclude">
+              <li>Pre-packaged Big Five publisher auctions already circulating across major talent agencies</li>
+              <li>Unfinished web-fiction serials with no verified third-act resolution</li>
+              <li>Raw, unvetted AI article summaries forwarded without human reading or structural vetting</li>
+              <li>Unsolicited screenplays or talent representation (Robie Street operates strictly as an independent IP research &amp; scouting desk)</li>
+              <li>Non-exclusive mass newsletters blasted to competing production banners</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="engagement-bar reveal">
+          <div>
+            <h3>Mandate-Based Retainers &amp; 90-Day Pilots</h3>
+            <p>
+              Monthly retainers and exclusivity terms are scoped in advance around your specific genre lane and delivery cadence—starting with a complimentary tailored 2-page sample brief so you can judge our eye on live material first.
+            </p>
+          </div>
+          <a href="#contact" class="btn btn-light">Request a Sample Brief</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Netlify Form -->
+    <section id="contact" class="section-alt">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Start With Proof</span>
+          <h2 style="font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.12; margin-top: 12px; margin-bottom: 16px;">
+            Test the Radar on Your Active Mandate.
+          </h2>
+          <p style="color: var(--ink-muted); font-size: 0.96rem;">
+            Share your target genre lane, budget ceiling, and two recent comps. We will verify lane availability and follow up directly regarding a tailored 2-page sample brief of live, rights-available leads.
+          </p>
+
+          <div class="contact-notes">
+            <div class="note-row">
+              <strong>Strict Confidentiality</strong>
+              <span>Mandates, comps, and active acquisition targets are never shared across clients.</span>
+            </div>
+            <div class="note-row">
+              <strong>Direct Desk Response</strong>
+              <span>No automated sales sequences—every inquiry is reviewed and answered directly.</span>
+            </div>
+            <div class="note-row">
+              <strong>No Long-Term Lock-In to Start</strong>
+              <span>Evaluate the weekly format through a clean sample brief before discussing a 90-day pilot.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <form
+            name="sample-brief-request"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            id="briefForm"
+          >
+            <input type="hidden" name="form-name" value="sample-brief-request" />
+            <p class="hidden-honeypot">
+              <label>Leave this field blank: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Jordan Vance" required />
+              </div>
+              <div class="field">
+                <label for="company">Production Co. / Banner</label>
+                <input type="text" id="company" name="company" placeholder="Northstar Pictures" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Work Email</label>
+                <input type="email" id="email" name="email" placeholder="jordan@northstarpics.com" required />
+              </div>
+              <div class="field">
+                <label for="role">Role / Title</label>
+                <input type="text" id="role" name="role" placeholder="VP of Development / Producer" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="lane">Primary Genre Lane</label>
+                <select id="lane" name="lane" required>
+                  <option value="" disabled selected>Select primary lane</option>
+                  <option value="Horror / Contained Thriller">Horror / Contained Thriller</option>
+                  <option value="Crime / True-Story Drama">Crime / True-Story Drama</option>
+                  <option value="Sci-Fi / High-Concept Genre">Sci-Fi / High-Concept Genre</option>
+                  <option value="Prestige / Awards Drama">Prestige / Awards Drama</option>
+                  <option value="Comedy / Commercial">Comedy / Commercial</option>
+                  <option value="Multi-Genre / Financier Slate">Multi-Genre / Financier Slate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="budget">Target Budget Tier</label>
+                <select id="budget" name="budget">
+                  <option value="Under $5M (Micro / Tier 0–1A)">Under $5M (Micro / Contained)</option>
+                  <option value="$5M–$15M (Mid-Indie)" selected>$5M–$15M (Mid-Indie)</option>
+                  <option value="$15M–$35M (Specialty / Studio)">$15M–$35M (Specialty / Studio)</option>
+                  <option value="Flexible / Package-Dependent">Flexible / Package-Dependent</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="mandate">Mandate Notes &amp; Reference Comps</label>
+              <textarea
+                id="mandate"
+                name="mandate"
+                placeholder="Tell us 2–3 films that represent your target lane, any format preferences (fiction vs. non-fiction), or specific casting profiles you are developing for."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">
+              Request Tailored Sample Brief
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite">
+              Inquiry received. We will confirm lane availability and follow up directly by email.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="brand-mark" style="width: 28px; height: 28px; font-size: 0.95rem;">RS</span>
+        <span><strong>Robie Street</strong> &middot; Motion Picture IP Scouting &middot; robiestreet.com</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#preview">Sample Brief</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#contact">Inquiries</a>
+      </div>
+
+      <div style="width: 100%; padding-top: 14px; border-top: 1px solid var(--beige-deep); font-size: 0.76rem;">
+        &copy; <span id="year"></span> Robie Street. Independent motion picture IP scouting &amp; market intelligence. Not a licensed talent agency or law firm; all underlying rights require formal legal verification by client counsel.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Navigation Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Interactive 3-Tab Weekly Brief Switcher
+    const tabButtons = document.querySelectorAll('[role="tab"]');
+    const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => b.setAttribute('aria-selected', 'false'));
+        tabPanels.forEach((p) => p.classList.remove('active'));
+
+        btn.setAttribute('aria-selected', 'true');
+        const targetId = btn.getAttribute('aria-controls');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    // Scroll Reveal Animations
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+
+    // Netlify Form Async Submission
+    const briefForm = document.getElementById('briefForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    briefForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const formData = new FormData(briefForm);
+
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString(),
+        });
+
+        if (response.ok) {
+          briefForm.reset();
+          formStatus.classList.add('visible');
+          submitBtn.textContent = 'Request Sent';
+        } else {
+          throw new Error('Submission error');
+        }
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request Tailored Sample Brief';
+        briefForm.submit();
+      }
+    });
+  </script>
 </body>
 </html>
+
